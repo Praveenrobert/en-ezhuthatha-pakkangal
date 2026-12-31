@@ -1,6 +1,6 @@
 ---
-title: test
-slug: test
+title: கவிதை 1
+slug: கவிதை 1
 date: 2026-12-31
 ---
-sfasfdsafdsaf
+**கவிதை 1**
