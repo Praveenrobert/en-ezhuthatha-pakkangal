@@ -1,15 +1,31 @@
+```html
 <!doctype html>
-<html lang="ta"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="பிரவீன் ராபர்ட்டின் கவிதைகள், சிறுகதைகள், புகைப்படங்கள் மற்றும் எண்ணங்கள்.">
-<title>கவிதைகள் | என் எழுதாத பக்கங்கள்</title><link rel="stylesheet" href="css/style.css"></head><body>
+<html lang="ta">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="description" content="பிரவீன் ராபர்ட்டின் கவிதைகள், சிறுகதைகள், புகைப்படங்கள் மற்றும் எண்ணங்கள்.">
+
+  <title>கவிதைகள் | என் எழுதாத பக்கங்கள்</title>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
 
 <header class="site-header">
   <div class="container header-inner">
+
     <a class="brand" href="index.html" aria-label="முகப்பு">
       <span class="brand-name">என் எழுதாத பக்கங்கள்</span>
       <span class="brand-tagline">எழுத்துகள் பேசும்… நினைவுகள் வாழும்…</span>
     </a>
-    <button class="menu-toggle" aria-expanded="false" aria-label="மெனுவைத் திற">☰</button>
+
+    <button class="menu-toggle"
+            aria-expanded="false"
+            aria-label="மெனுவைத் திற">☰</button>
+
     <nav class="nav" aria-label="முதன்மை வழிசெலுத்தல்">
       <a href="index.html">முகப்பு</a>
       <a class="active" href="poetry.html">கவிதைகள்</a>
@@ -18,94 +34,75 @@
       <a href="notes.html">என் குறிப்புகள்</a>
       <a href="about.html">என்னைப் பற்றி</a>
     </nav>
+
   </div>
 </header>
 
-<main><section class="page-hero"><div class="container"><h1>கவிதைகள்</h1><p>சொல்ல முடியாத சில உணர்வுகள்… எழுதப்பட்ட சில வரிகள்.</p></div></section>
-<section class="section"><div class="container">
-  <div class="poem-list" id="poem-list">
-  <p>கவிதைகள் ஏற்றப்படுகின்றன...</p>
-</div>
-<article class="poem-card"><h2>நட்பு – ஒரு குறுஞ்செய்தியில் தொடங்கிய உலகம்</h2><p>ஒரு குறுஞ்செய்திக்காகக் காத்திருந்த நாட்கள்…
-வந்த செய்தியை மீண்டும் மீண்டும் வாசித்த தருணங்கள்…
-சில வார்த்தைகளில் தொடங்கி, மனதிற்கு நெருக்கமான
-ஒரு உலகமாக மாறிய உறவு — நட்பு.</p></article>
-<article class="poem-card"><h2>கண்ணீர் – விழிகள் எழுதிய மௌனக் கவிதை</h2><p>சொல்ல முடியாத வலிகளைச் சில நேரங்களில்
-விழிகள் மட்டும் சொல்லிவிடுகின்றன.
-அந்தக் கண்ணீரைத் துடைக்க ஒரு நட்பின் கை
-அருகில் இருந்தால் போதும்…</p></article>
-<article class="poem-card"><h2>சந்திப்பில் ஓர் பிரிவு</h2><p>ஒரு கணத்தின் சந்திப்பு,
-நீண்ட நாட்களின் நினைவாக மாறுகிறது.
-பிரிவு முடிந்த பின்னும்,
-நினைவுகள் மட்டும் தொடர்ந்து பேசுகின்றன…</p></article>
-</div><p class="photo-note">இவை தொடக்க மாதிரிப் பதிவுகள். உங்கள் முழுக் கவிதைகளை பின்னர் சேர்க்கலாம்.</p></div></section></main>
+<main>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>கவிதைகள்</h1>
+      <p>சொல்ல முடியாத சில உணர்வுகள்… எழுதப்பட்ட சில வரிகள்.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+
+      <!-- Poems loaded automatically from GitHub -->
+      <div class="poem-list" id="poem-list">
+        <p>கவிதைகள் ஏற்றப்படுகின்றன...</p>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
 <footer class="site-footer">
   <div class="container footer-inner">
-    <div><div class="footer-title">என் எழுதாத பக்கங்கள்</div><div class="footer-small">என் மனதில் எழுதப்பட்ட, உலகம் இன்னும் வாசிக்காத பக்கங்கள்…</div></div>
-    <div class="footer-small">© <span id="year"></span> பிரவீன் ராபர்ட். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.</div>
+
+    <div>
+      <div class="footer-title">என் எழுதாத பக்கங்கள்</div>
+      <div class="footer-small">
+        என் மனதில் எழுதப்பட்ட, உலகம் இன்னும் வாசிக்காத பக்கங்கள்…
+      </div>
+    </div>
+
+    <div class="footer-small">
+      © <span id="year"></span> பிரவீன் ராபர்ட்.
+      அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.
+    </div>
+
   </div>
 </footer>
+
 <script>
 async function loadPoems() {
+
   const list = document.getElementById("poem-list");
 
   try {
-    const api = "https://api.github.com/repos/Praveenrobert/en-ezhuthatha-pakkangal/contents/content/poems";
+
+    const api =
+      "https://api.github.com/repos/Praveenrobert/en-ezhuthatha-pakkangal/contents/content/poems";
+
     const response = await fetch(api);
 
-    if (!response.ok) throw new Error("Could not load poems");
+    if (!response.ok) {
+      throw new Error("Could not load poems from GitHub");
+    }
 
     const files = await response.json();
-    const markdownFiles = files.filter(file => file.name.endsWith(".md"));
 
-    if (!markdownFiles.length) {
+    const markdownFiles = files.filter(file =>
+      file.name.endsWith(".md")
+    );
+
+    if (markdownFiles.length === 0) {
       list.textContent = "இன்னும் கவிதைகள் சேர்க்கப்படவில்லை.";
       return;
     }
 
-    const poems = await Promise.all(
-      markdownFiles.map(async file => {
-        const result = await fetch(file.download_url);
-        if (!result.ok) throw new Error("Could not read poem");
-        return result.text();
-      })
-    );
-
-    list.replaceChildren();
-
-    poems.forEach(markdown => {
-      const parts = markdown.split(/^---\s*$/m);
-      const metadata = parts[1] || "";
-      const body = parts.slice(2).join("\n").trim();
-
-      const getField = name => {
-        const match = metadata.match(new RegExp("^" + name + ":\\s*(.*)$", "m"));
-        return match ? match[1].trim().replace(/^["']|["']$/g, "") : "";
-      };
-
-      const card = document.createElement("article");
-      card.className = "poem-card";
-
-      const heading = document.createElement("h2");
-      heading.textContent = getField("title");
-
-      const date = document.createElement("small");
-      date.textContent = getField("date");
-
-      const poem = document.createElement("p");
-      poem.textContent = body;
-
-      card.append(heading, date, poem);
-      list.appendChild(card);
-    });
-
-  } catch (error) {
-    list.textContent = "கவிதைகளை ஏற்ற முடியவில்லை. சிறிது நேரம் கழித்து முயற்சிக்கவும்.";
-    console.error(error);
-  }
-}
-
-loadPoems();
-</script>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
-</body></html>
+    const poems
