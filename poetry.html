@@ -1,28 +1,79 @@
+
+<!DOCTYPE html>
 <html lang="ta">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <meta name="description" content="பிரவீன் ராபர்ட்டின் கவிதைகள், சிறுகதைகள், புகைப்படங்கள் மற்றும் எண்ணங்கள்.">
-
+  <meta name="description" content="பிரவீன் ராபர்ட்டின் கவிதைகள்.">
   <title>கவிதைகள் | என் எழுதாத பக்கங்கள்</title>
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    .poem-card {
+      margin-bottom: 18px;
+      padding: 24px 28px;
+      background: #fff;
+      border: 1px solid #e5e0d6;
+      border-left: 3px solid #b88a55;
+    }
+    .poem-toggle {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #172536;
+      text-align: left;
+      cursor: pointer;
+      font: inherit;
+    }
+    .poem-toggle h2 {
+      margin: 0;
+      font-size: 1.35rem;
+    }
+    .poem-toggle .arrow {
+      color: #b88a55;
+      font-size: 1.3rem;
+    }
+    .poem-date {
+      display: block;
+      margin-top: 12px;
+      color: #777;
+      font-size: .9rem;
+    }
+    .poem-body {
+      display: none;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid #eee8df;
+      color: #555;
+      line-height: 2;
+      white-space: pre-wrap;
+    }
+    .poem-card.open .poem-body {
+      display: block;
+    }
+    .poem-card.open .arrow {
+      transform: rotate(180deg);
+      display: inline-block;
+    }
+    @media(max-width:600px) {
+      .poem-card { padding: 18px; }
+      .poem-toggle h2 { font-size: 1.1rem; }
+    }
+  </style>
 </head>
-
 <body>
 
 <header class="site-header">
   <div class="container header-inner">
-
-    <a class="brand" href="index.html" aria-label="முகப்பு">
+    <a class="brand" href="index.html">
       <span class="brand-name">என் எழுதாத பக்கங்கள்</span>
       <span class="brand-tagline">எழுத்துகள் பேசும்… நினைவுகள் வாழும்…</span>
     </a>
-
-    <button class="menu-toggle"
-      aria-expanded="false"
-      aria-label="மெனுவைத் திற">☰</button>
-
+    <button class="menu-toggle" aria-expanded="false" aria-label="மெனுவைத் திற">☰</button>
     <nav class="nav" aria-label="முதன்மை வழிசெலுத்தல்">
       <a href="index.html">முகப்பு</a>
       <a class="active" href="poetry.html">கவிதைகள்</a>
@@ -31,12 +82,10 @@
       <a href="notes.html">என் குறிப்புகள்</a>
       <a href="about.html">என்னைப் பற்றி</a>
     </nav>
-
   </div>
 </header>
 
 <main>
-
   <section class="page-hero">
     <div class="container">
       <h1>கவிதைகள்</h1>
@@ -46,138 +95,131 @@
 
   <section class="section">
     <div class="container">
-
-      <div class="poem-list" id="poem-list">
+      <div id="poem-list">
         <p>கவிதைகள் ஏற்றப்படுகின்றன...</p>
       </div>
-
     </div>
   </section>
-
 </main>
 
 <footer class="site-footer">
   <div class="container footer-inner">
-
     <div>
       <div class="footer-title">என் எழுதாத பக்கங்கள்</div>
-      <div class="footer-small">
-        என் மனதில் எழுதப்பட்ட, உலகம் இன்னும் வாசிக்காத பக்கங்கள்…
-      </div>
+      <div class="footer-small">என் மனதில் எழுதப்பட்ட, உலகம் இன்னும் வாசிக்காத பக்கங்கள்…</div>
     </div>
-
     <div class="footer-small">
-      © <span id="year"></span> பிரவீன் ராபர்ட்.
-      அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.
+      © <span id="year"></span> பிரவீன் ராபர்ட். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.
     </div>
-
   </div>
 </footer>
 
 <script>
+const API = "https://api.github.com/repos/Praveenrobert/en-ezhuthatha-pakkangal/contents/content/poems";
+
 async function loadPoems() {
   const list = document.getElementById("poem-list");
 
-  const api =
-    "https://api.github.com/repos/Praveenrobert/en-ezhuthatha-pakkangal/contents/content/poems";
-
   try {
-    const response = await fetch(api);
-
-    if (!response.ok) {
-      throw new Error("GitHub API error: " + response.status);
-    }
+    const response = await fetch(API);
+    if (!response.ok) throw new Error("Unable to load poems");
 
     const files = await response.json();
-
     const markdownFiles = files
-      .filter(file => file.name.endsWith(".md"))
+      .filter(file => file.type === "file" && file.name.endsWith(".md"))
       .sort((a, b) => a.name.localeCompare(b.name));
 
-    list.replaceChildren();
-
-    if (markdownFiles.length === 0) {
+    if (!markdownFiles.length) {
       list.textContent = "இன்னும் கவிதைகள் சேர்க்கப்படவில்லை.";
       return;
     }
 
-    for (const file of markdownFiles) {
-      const result = await fetch(file.download_url);
+    list.replaceChildren();
 
-      if (!result.ok) {
-        continue;
-      }
-
-      const markdown = await result.text();
-
-      // Read Markdown frontmatter
-      const match = markdown.match(
-        /^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n?([\s\S]*)$/
-      );
-
-      let metadata = "";
-      let body = markdown;
-
-      if (match) {
-        metadata = match[1];
-        body = match[2];
-      }
-
-      function getField(name) {
-        const field = metadata.match(
-          new RegExp("^" + name + ":\\s*(.*)$", "m")
-        );
-
-        return field
-          ? field[1].trim().replace(/^["']|["']$/g, "")
-          : "";
-      }
-
-      const title = getField("title") || file.name.replace(".md", "");
-      const date = getField("date");
-
+    markdownFiles.forEach(file => {
       const card = document.createElement("article");
       card.className = "poem-card";
 
+      const button = document.createElement("button");
+      button.className = "poem-toggle";
+      button.type = "button";
+      button.setAttribute("aria-expanded", "false");
+
       const heading = document.createElement("h2");
-      heading.textContent = title;
+      const arrow = document.createElement("span");
+      arrow.className = "arrow";
+      arrow.textContent = "⌄";
 
-      card.appendChild(heading);
+      button.append(heading, arrow);
 
-      if (date) {
-        const dateElement = document.createElement("small");
-        dateElement.textContent = date;
-        card.appendChild(dateElement);
-      }
+      const date = document.createElement("small");
+      date.className = "poem-date";
 
-      const poem = document.createElement("p");
+      const body = document.createElement("div");
+      body.className = "poem-body";
 
-      // Display poem line breaks correctly
-      poem.textContent = body.trim();
-      poem.style.whiteSpace = "pre-line";
+      let loaded = false;
 
-      card.appendChild(poem);
+      button.addEventListener("click", async () => {
+        const isOpen = card.classList.contains("open");
+
+        if (isOpen) {
+          card.classList.remove("open");
+          button.setAttribute("aria-expanded", "false");
+          return;
+        }
+
+        card.classList.add("open");
+        button.setAttribute("aria-expanded", "true");
+
+        if (loaded) return;
+
+        body.textContent = "கவிதை ஏற்றப்படுகிறது...";
+
+        try {
+          const result = await fetch(file.download_url);
+          if (!result.ok) throw new Error("Unable to read poem");
+
+          const markdown = await result.text();
+          const match = markdown.match(/^---\s*([\s\S]*?)\s*---\s*([\s\S]*)$/);
+
+          const metadata = match ? match[1] : "";
+          const content = match ? match[2].trim() : markdown.trim();
+
+          function field(name) {
+            const found = metadata.match(new RegExp("^" + name + ":\\s*(.*)$", "m"));
+            return found ? found[1].trim().replace(/^["']|["']$/g, "") : "";
+          }
+
+          heading.textContent = field("title") || file.name.replace(".md", "");
+          date.textContent = field("date") || "";
+
+          body.textContent = content;
+          loaded = true;
+
+        } catch (error) {
+          body.textContent = "கவிதையை ஏற்ற முடியவில்லை. மீண்டும் முயற்சிக்கவும்.";
+          console.error(error);
+        }
+      });
+
+      // Show filename as a temporary title until the poem is opened.
+      heading.textContent = file.name.replace(".md", "").replace(/-/g, " ");
+
+      card.append(button, date, body);
       list.appendChild(card);
-    }
-
-    if (!list.children.length) {
-      list.textContent = "இன்னும் கவிதைகள் சேர்க்கப்படவில்லை.";
-    }
+    });
 
   } catch (error) {
-    console.error("Poem loading error:", error);
-    list.textContent =
-      "கவிதைகளை ஏற்ற முடியவில்லை. சிறிது நேரம் கழித்து முயற்சிக்கவும்.";
+    list.textContent = "கவிதைகளை ஏற்ற முடியவில்லை. சிறிது நேரம் கழித்து முயற்சிக்கவும்.";
+    console.error(error);
   }
 }
 
+document.getElementById("year").textContent = new Date().getFullYear();
 loadPoems();
-
-document.getElementById("year").textContent =
-  new Date().getFullYear();
 </script>
 
 <script src="js/main.js"></script>
-
 </body>
 </html>
