@@ -34,6 +34,9 @@ content:
       - name: body
         label: கவிதை
         type: rich-text
+      - name: image
+        label: கவிதை படம்
+        type: image
 
   - name: stories
     label: சிறுகதைகள்
