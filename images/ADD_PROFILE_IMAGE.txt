@@ -1,0 +1,1 @@
+Add your chosen profile photo here and name it profile.jpg. The site already references images/profile.jpg.
