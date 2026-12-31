@@ -45,5 +45,67 @@
     <div class="footer-small">© <span id="year"></span> பிரவீன் ராபர்ட். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.</div>
   </div>
 </footer>
-<script src="js/main.js"></script><script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script>
+async function loadPoems() {
+  const list = document.getElementById("poem-list");
+
+  try {
+    const api = "https://api.github.com/repos/Praveenrobert/en-ezhuthatha-pakkangal/contents/content/poems";
+    const response = await fetch(api);
+
+    if (!response.ok) throw new Error("Could not load poems");
+
+    const files = await response.json();
+    const markdownFiles = files.filter(file => file.name.endsWith(".md"));
+
+    if (!markdownFiles.length) {
+      list.textContent = "இன்னும் கவிதைகள் சேர்க்கப்படவில்லை.";
+      return;
+    }
+
+    const poems = await Promise.all(
+      markdownFiles.map(async file => {
+        const result = await fetch(file.download_url);
+        if (!result.ok) throw new Error("Could not read poem");
+        return result.text();
+      })
+    );
+
+    list.replaceChildren();
+
+    poems.forEach(markdown => {
+      const parts = markdown.split(/^---\s*$/m);
+      const metadata = parts[1] || "";
+      const body = parts.slice(2).join("\n").trim();
+
+      const getField = name => {
+        const match = metadata.match(new RegExp("^" + name + ":\\s*(.*)$", "m"));
+        return match ? match[1].trim().replace(/^["']|["']$/g, "") : "";
+      };
+
+      const card = document.createElement("article");
+      card.className = "poem-card";
+
+      const heading = document.createElement("h2");
+      heading.textContent = getField("title");
+
+      const date = document.createElement("small");
+      date.textContent = getField("date");
+
+      const poem = document.createElement("p");
+      poem.textContent = body;
+
+      card.append(heading, date, poem);
+      list.appendChild(card);
+    });
+
+  } catch (error) {
+    list.textContent = "கவிதைகளை ஏற்ற முடியவில்லை. சிறிது நேரம் கழித்து முயற்சிக்கவும்.";
+    console.error(error);
+  }
+}
+
+loadPoems();
+</script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body></html>
