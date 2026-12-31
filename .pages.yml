@@ -1,0 +1,28 @@
+media:
+  input: images
+  output: /images
+content:
+  - name: home
+    label: Home
+    type: file
+    path: index.html
+  - name: about
+    label: About
+    type: file
+    path: about.html
+  - name: poetry
+    label: Poetry
+    type: file
+    path: poetry.html
+  - name: stories
+    label: Stories
+    type: file
+    path: stories.html
+  - name: photography
+    label: Photography
+    type: file
+    path: photography.html
+  - name: notes
+    label: Notes
+    type: file
+    path: notes.html
