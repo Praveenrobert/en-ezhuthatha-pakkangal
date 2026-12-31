@@ -2,139 +2,157 @@
 <!DOCTYPE html>
 <html lang="ta">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="பிரவீன் ராபர்ட்டின் கவிதைகள்.">
-<title>கவிதைகள் | என் எழுதாத பக்கங்கள்</title>
-<link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="பிரவீன் ராபர்ட்டின் கவிதைகள்">
+  <title>கவிதைகள் | என் எழுதாத பக்கங்கள்</title>
+  <link rel="stylesheet" href="css/style.css">
 
-<style>
-.poem-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
-}
+  <style>
+    .poetry-section {
+      padding: 65px 0 80px;
+    }
 
-.poem-card {
-  background: #fff;
-  border: 1px solid #e5e0d6;
-  border-left: 3px solid #b88a55;
-  padding: 22px;
-  display: flex;
-  flex-direction: column;
-  min-height: 210px;
-}
+    .poem-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
 
-.poem-card h2 {
-  font-size: 1.25rem;
-  line-height: 1.6;
-  color: #172536;
-  margin: 0 0 10px;
-}
+    .poem-card {
+      background: #fffefa;
+      border: 1px solid #e5e0d6;
+      border-left: 4px solid #b88a55;
+      padding: 24px;
+      min-height: 300px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-sizing: border-box;
+    }
 
-.poem-date {
-  font-size: .85rem;
-  color: #888;
-  margin-bottom: 14px;
-}
+    .poem-card h2 {
+      font-size: 21px;
+      line-height: 1.6;
+      color: #172536;
+      margin: 0 0 12px;
+    }
 
-.poem-preview {
-  color: #666;
-  line-height: 1.8;
-  font-size: .98rem;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
+    .poem-date {
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 18px;
+      display: block;
+    }
 
-.poem-body {
-  display: none;
-  margin-top: 18px;
-  padding-top: 15px;
-  border-top: 1px solid #eee8df;
-  color: #555;
-  line-height: 2;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
+    .poem-preview {
+      color: #666;
+      font-size: 16px;
+      line-height: 1.9;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+    }
 
-.poem-card.open .poem-body {
-  display: block;
-}
+    .poem-full {
+      display: none;
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid #e5e0d6;
+      color: #555;
+      line-height: 2;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+    }
 
-.read-more {
-  margin-top: auto;
-  padding-top: 18px;
-  border: 0;
-  background: transparent;
-  color: #9b6637;
-  text-align: right;
-  font-weight: bold;
-  cursor: pointer;
-  font-size: .9rem;
-}
+    .poem-card.expanded .poem-full {
+      display: block;
+    }
 
-.pagination {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-top: 40px;
-}
+    .read-more {
+      border: 0;
+      background: transparent;
+      color: #9b7448;
+      font-weight: bold;
+      font-size: 15px;
+      cursor: pointer;
+      text-align: right;
+      padding: 18px 0 0;
+      align-self: flex-end;
+    }
 
-.pagination button {
-  border: 1px solid #ddd5c8;
-  background: #fff;
-  color: #172536;
-  padding: 9px 15px;
-  cursor: pointer;
-  font-size: .95rem;
-}
+    .read-more:hover {
+      color: #172536;
+    }
 
-.pagination button.active {
-  background: #172536;
-  color: #fff;
-  border-color: #172536;
-}
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 45px;
+    }
 
-.pagination button:disabled {
-  opacity: .4;
-  cursor: not-allowed;
-}
+    .pagination button {
+      border: 1px solid #d8d1c5;
+      background: #fffefa;
+      color: #172536;
+      padding: 10px 15px;
+      cursor: pointer;
+      border-radius: 3px;
+      font-size: 14px;
+    }
 
-.loading-message {
-  text-align: center;
-  color: #777;
-  padding: 35px 0;
-}
+    .pagination button.active {
+      background: #172536;
+      color: white;
+      border-color: #172536;
+    }
 
-@media(max-width: 850px) {
-  .poem-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
+    .pagination button:disabled {
+      opacity: .4;
+      cursor: not-allowed;
+    }
 
-@media(max-width: 550px) {
-  .poem-grid {
-    grid-template-columns: 1fr;
-  }
-  .poem-card {
-    padding: 19px;
-  }
-}
-</style>
+    .loading-message {
+      text-align: center;
+      color: #777;
+      padding: 40px 0;
+    }
+
+    @media (max-width: 900px) {
+      .poem-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .poem-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .poem-card {
+        min-height: 250px;
+      }
+
+      .poetry-section {
+        padding: 35px 0 50px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="index.html">
+    <a class="brand" href="index.html" aria-label="முகப்பு">
       <span class="brand-name">என் எழுதாத பக்கங்கள்</span>
       <span class="brand-tagline">எழுத்துகள் பேசும்… நினைவுகள் வாழும்…</span>
     </a>
 
-    <button class="menu-toggle" aria-expanded="false"
+    <button class="menu-toggle"
+      aria-expanded="false"
       aria-label="மெனுவைத் திற">☰</button>
 
     <nav class="nav" aria-label="முதன்மை வழிசெலுத்தல்">
@@ -156,7 +174,7 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="section poetry-section">
     <div class="container">
 
       <div id="poem-grid" class="poem-grid">
@@ -164,6 +182,9 @@
       </div>
 
       <div id="pagination" class="pagination"></div>
+
+      <p id="poem-count" class="photo-note"
+         style="text-align:center;margin-top:25px;"></p>
 
     </div>
   </section>
@@ -186,157 +207,128 @@
 </footer>
 
 <script>
-const API =
-"https://api.github.com/repos/Praveenrobert/en-ezhuthatha-pakkangal/contents/content/poems";
+const API_URL =
+  "https://api.github.com/repos/Praveenrobert/en-ezhuthatha-pakkangal/contents/content/poems";
 
 const PER_PAGE = 9;
 
-let allFiles = [];
+let allPoems = [];
 let currentPage = 1;
 
-const grid = document.getElementById("poem-grid");
-const pagination = document.getElementById("pagination");
-
-function getField(metadata, name) {
-  const match = metadata.match(
-    new RegExp("^" + name + ":\\s*(.*)$", "m")
+function getField(metadata, field) {
+  const regex = new RegExp(
+    "^" + field + ":\\s*(.*)$",
+    "m"
   );
+
+  const match = metadata.match(regex);
 
   return match
     ? match[1].trim().replace(/^["']|["']$/g, "")
     : "";
 }
 
-function parseMarkdown(markdown, filename) {
-  const match = markdown.match(
-    /^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n?([\s\S]*)$/
-  );
+function parseMarkdown(markdown) {
+  const parts = markdown.split(/^---\s*$/m);
 
-  const metadata = match ? match[1] : "";
-  const body = match ? match[2].trim() : markdown.trim();
+  const metadata = parts[1] || "";
+  const body = parts.slice(2).join("\n").trim();
 
   return {
-    title: getField(metadata, "title") ||
-      filename.replace(/\.md$/i, ""),
+    title: getField(metadata, "title"),
     date: getField(metadata, "date"),
     body: body
   };
 }
 
-function createCard(poem) {
+function createPoemCard(poem) {
   const card = document.createElement("article");
   card.className = "poem-card";
 
-  const title = document.createElement("h2");
-  title.textContent = poem.title;
+  const content = document.createElement("div");
+
+  const heading = document.createElement("h2");
+  heading.textContent = poem.title || "தலைப்பில்லாத கவிதை";
 
   const date = document.createElement("small");
   date.className = "poem-date";
-  date.textContent = poem.date;
+  date.textContent = poem.date || "";
 
   const preview = document.createElement("div");
   preview.className = "poem-preview";
-  preview.textContent =
-    poem.body.length > 150
-      ? poem.body.substring(0, 150).trim() + "..."
-      : poem.body;
 
-  const body = document.createElement("div");
-  body.className = "poem-body";
-  body.textContent = poem.body;
+  const words = poem.body.split(/\s+/);
+  preview.textContent = words.slice(0, 35).join(" ") +
+    (words.length > 35 ? "..." : "");
+
+  const full = document.createElement("div");
+  full.className = "poem-full";
+  full.textContent = poem.body;
 
   const button = document.createElement("button");
   button.className = "read-more";
-  button.type = "button";
   button.textContent = "மேலும் வாசிக்க ↓";
-  button.setAttribute("aria-expanded", "false");
 
   button.addEventListener("click", () => {
-    const open = card.classList.toggle("open");
+    const expanded = card.classList.toggle("expanded");
 
-    button.textContent = open
+    button.textContent = expanded
       ? "மூடுக ↑"
       : "மேலும் வாசிக்க ↓";
-
-    button.setAttribute("aria-expanded", String(open));
   });
 
-  card.append(title, date, preview, body, button);
+  content.append(heading, date, preview, full);
+  card.append(content, button);
 
   return card;
 }
 
-async function showPage(page) {
-  currentPage = page;
+function renderPoems() {
+  const grid = document.getElementById("poem-grid");
+  const pagination = document.getElementById("pagination");
+  const count = document.getElementById("poem-count");
 
   grid.replaceChildren();
   pagination.replaceChildren();
 
-  const start = (page - 1) * PER_PAGE;
-  const pageFiles = allFiles.slice(start, start + PER_PAGE);
+  const totalPages = Math.ceil(allPoems.length / PER_PAGE);
 
-  const loading = document.createElement("p");
-  loading.className = "loading-message";
-  loading.textContent = "கவிதைகள் ஏற்றப்படுகின்றன...";
-  grid.appendChild(loading);
+  const start = (currentPage - 1) * PER_PAGE;
+  const pagePoems = allPoems.slice(start, start + PER_PAGE);
 
-  try {
-    const poems = await Promise.all(
-      pageFiles.map(async file => {
-        const response = await fetch(file.download_url);
+  pagePoems.forEach(poem => {
+    grid.appendChild(createPoemCard(poem));
+  });
 
-        if (!response.ok) {
-          throw new Error("Could not load poem");
-        }
-
-        const markdown = await response.text();
-        return parseMarkdown(markdown, file.name);
-      })
-    );
-
-    grid.replaceChildren();
-
-    poems.forEach(poem => {
-      grid.appendChild(createCard(poem));
-    });
-
-    renderPagination();
-
-  } catch (error) {
-    grid.textContent =
-      "கவிதைகளை ஏற்ற முடியவில்லை. மீண்டும் முயற்சிக்கவும்.";
-    console.error(error);
-  }
-}
-
-function renderPagination() {
-  pagination.replaceChildren();
-
-  const totalPages = Math.ceil(allFiles.length / PER_PAGE);
+  count.textContent =
+    "மொத்தம் " + allPoems.length + " கவிதைகள்";
 
   if (totalPages <= 1) return;
 
   const previous = document.createElement("button");
   previous.textContent = "← முந்தைய";
   previous.disabled = currentPage === 1;
+
   previous.addEventListener("click", () => {
-    showPage(currentPage - 1);
+    currentPage--;
+    renderPoems();
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
   pagination.appendChild(previous);
 
-  for (let i = 1; i <= totalPages; i++) {
+  for (let page = 1; page <= totalPages; page++) {
     const button = document.createElement("button");
-    button.textContent = i;
+    button.textContent = page;
 
-    if (i === currentPage) {
-      button.className = "active";
+    if (page === currentPage) {
+      button.classList.add("active");
       button.setAttribute("aria-current", "page");
     }
 
     button.addEventListener("click", () => {
-      showPage(i);
+      currentPage = page;
+      renderPoems();
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
@@ -344,10 +336,12 @@ function renderPagination() {
   }
 
   const next = document.createElement("button");
-  next.textContent = "அடுத்து →";
+  next.textContent = "அடுத்தது →";
   next.disabled = currentPage === totalPages;
+
   next.addEventListener("click", () => {
-    showPage(currentPage + 1);
+    currentPage++;
+    renderPoems();
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
@@ -355,33 +349,50 @@ function renderPagination() {
 }
 
 async function loadPoems() {
+  const grid = document.getElementById("poem-grid");
+
   try {
-    const response = await fetch(API);
+    const response = await fetch(API_URL);
 
     if (!response.ok) {
-      throw new Error("Could not load poem list");
+      throw new Error("GitHub API request failed");
     }
 
-    allFiles = await response.json();
+    const files = await response.json();
 
-    allFiles = allFiles
-      .filter(file =>
-        file.type === "file" &&
-        file.name.toLowerCase().endsWith(".md")
-      )
-      .sort((a, b) => a.name.localeCompare(b.name));
+    const markdownFiles = files.filter(file =>
+      file.type === "file" &&
+      file.name.toLowerCase().endsWith(".md")
+    );
 
-    if (allFiles.length === 0) {
+    const results = await Promise.all(
+      markdownFiles.map(async file => {
+        const result = await fetch(file.download_url);
+
+        if (!result.ok) {
+          throw new Error("Could not load " + file.name);
+        }
+
+        return result.text();
+      })
+    );
+
+    allPoems = results
+      .map(parseMarkdown)
+      .filter(poem => poem.title && poem.body)
+      .sort((a, b) => b.date.localeCompare(a.date));
+
+    if (allPoems.length === 0) {
       grid.textContent = "இன்னும் கவிதைகள் சேர்க்கப்படவில்லை.";
       return;
     }
 
-    await showPage(1);
+    renderPoems();
 
   } catch (error) {
+    console.error(error);
     grid.textContent =
       "கவிதைகளை ஏற்ற முடியவில்லை. சிறிது நேரம் கழித்து முயற்சிக்கவும்.";
-    console.error(error);
   }
 }
 
