@@ -1,28 +1,123 @@
+
 media:
   input: images
   output: /images
+
 content:
   - name: home
     label: Home
     type: file
     path: index.html
+
   - name: about
     label: About
     type: file
     path: about.html
+
   - name: poetry
-    label: Poetry
-    type: file
-    path: poetry.html
+    label: கவிதைகள்
+    type: collection
+    path: content/poems
+    filename: "{slug}.md"
+    fields:
+      - name: title
+        label: கவிதை தலைப்பு
+        type: string
+        required: true
+      - name: slug
+        label: URL பெயர் (English)
+        type: string
+        required: true
+      - name: date
+        label: தேதி
+        type: date
+      - name: body
+        label: கவிதை
+        type: rich-text
+
   - name: stories
-    label: Stories
+    label: சிறுகதைகள்
+    type: collection
+    path: content/stories
+    filename: "{slug}.md"
+    fields:
+      - name: title
+        label: கதை தலைப்பு
+        type: string
+        required: true
+      - name: slug
+        label: URL பெயர் (English)
+        type: string
+        required: true
+      - name: date
+        label: தேதி
+        type: date
+      - name: cover
+        label: Cover Image
+        type: image
+      - name: body
+        label: கதை
+        type: rich-text
+
+  - name: photography
+    label: புகைப்படங்கள்
+    type: collection
+    path: content/photography
+    filename: "{slug}.md"
+    fields:
+      - name: title
+        label: புகைப்பட தலைப்பு
+        type: string
+        required: true
+      - name: slug
+        label: URL பெயர் (English)
+        type: string
+        required: true
+      - name: date
+        label: தேதி
+        type: date
+      - name: image
+        label: புகைப்படம்
+        type: image
+      - name: caption
+        label: விளக்கம்
+        type: text
+      - name: body
+        label: குறிப்புகள்
+        type: rich-text
+
+  - name: notes
+    label: என் குறிப்புகள்
+    type: collection
+    path: content/notes
+    filename: "{slug}.md"
+    fields:
+      - name: title
+        label: குறிப்பு தலைப்பு
+        type: string
+        required: true
+      - name: slug
+        label: URL பெயர் (English)
+        type: string
+        required: true
+      - name: date
+        label: தேதி
+        type: date
+      - name: body
+        label: குறிப்பு
+        type: rich-text
+
+  - name: stories_page
+    label: Stories Page
     type: file
     path: stories.html
-  - name: photography
-    label: Photography
+
+  - name: photography_page
+    label: Photography Page
     type: file
     path: photography.html
-  - name: notes
-    label: Notes
+
+  - name: notes_page
+    label: Notes Page
     type: file
     path: notes.html
