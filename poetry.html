@@ -1,4 +1,4 @@
-```html
+
 <!doctype html>
 <html lang="ta">
 <head>
@@ -8,7 +8,6 @@
   <meta name="description" content="பிரவீன் ராபர்ட்டின் கவிதைகள், சிறுகதைகள், புகைப்படங்கள் மற்றும் எண்ணங்கள்.">
 
   <title>கவிதைகள் | என் எழுதாத பக்கங்கள்</title>
-
   <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -23,8 +22,8 @@
     </a>
 
     <button class="menu-toggle"
-            aria-expanded="false"
-            aria-label="மெனுவைத் திற">☰</button>
+      aria-expanded="false"
+      aria-label="மெனுவைத் திற">☰</button>
 
     <nav class="nav" aria-label="முதன்மை வழிசெலுத்தல்">
       <a href="index.html">முகப்பு</a>
@@ -50,7 +49,6 @@
   <section class="section">
     <div class="container">
 
-      <!-- Poems loaded automatically from GitHub -->
       <div class="poem-list" id="poem-list">
         <p>கவிதைகள் ஏற்றப்படுகின்றன...</p>
       </div>
@@ -80,29 +78,108 @@
 
 <script>
 async function loadPoems() {
-
   const list = document.getElementById("poem-list");
 
+  const api =
+    "https://api.github.com/repos/Praveenrobert/en-ezhuthatha-pakkangal/contents/content/poems";
+
   try {
-
-    const api =
-      "https://api.github.com/repos/Praveenrobert/en-ezhuthatha-pakkangal/contents/content/poems";
-
     const response = await fetch(api);
 
     if (!response.ok) {
-      throw new Error("Could not load poems from GitHub");
+      throw new Error("GitHub API error: " + response.status);
     }
 
     const files = await response.json();
 
-    const markdownFiles = files.filter(file =>
-      file.name.endsWith(".md")
-    );
+    const markdownFiles = files
+      .filter(file => file.name.endsWith(".md"))
+      .sort((a, b) => a.name.localeCompare(b.name));
+
+    list.replaceChildren();
 
     if (markdownFiles.length === 0) {
       list.textContent = "இன்னும் கவிதைகள் சேர்க்கப்படவில்லை.";
       return;
     }
 
-    const poems
+    for (const file of markdownFiles) {
+      const result = await fetch(file.download_url);
+
+      if (!result.ok) {
+        continue;
+      }
+
+      const markdown = await result.text();
+
+      // Read Markdown frontmatter
+      const match = markdown.match(
+        /^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n?([\s\S]*)$/
+      );
+
+      let metadata = "";
+      let body = markdown;
+
+      if (match) {
+        metadata = match[1];
+        body = match[2];
+      }
+
+      function getField(name) {
+        const field = metadata.match(
+          new RegExp("^" + name + ":\\s*(.*)$", "m")
+        );
+
+        return field
+          ? field[1].trim().replace(/^["']|["']$/g, "")
+          : "";
+      }
+
+      const title = getField("title") || file.name.replace(".md", "");
+      const date = getField("date");
+
+      const card = document.createElement("article");
+      card.className = "poem-card";
+
+      const heading = document.createElement("h2");
+      heading.textContent = title;
+
+      card.appendChild(heading);
+
+      if (date) {
+        const dateElement = document.createElement("small");
+        dateElement.textContent = date;
+        card.appendChild(dateElement);
+      }
+
+      const poem = document.createElement("p");
+
+      // Display poem line breaks correctly
+      poem.textContent = body.trim();
+      poem.style.whiteSpace = "pre-line";
+
+      card.appendChild(poem);
+      list.appendChild(card);
+    }
+
+    if (!list.children.length) {
+      list.textContent = "இன்னும் கவிதைகள் சேர்க்கப்படவில்லை.";
+    }
+
+  } catch (error) {
+    console.error("Poem loading error:", error);
+    list.textContent =
+      "கவிதைகளை ஏற்ற முடியவில்லை. சிறிது நேரம் கழித்து முயற்சிக்கவும்.";
+  }
+}
+
+loadPoems();
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
+
+<script src="js/main.js"></script>
+
+</body>
+</html>
